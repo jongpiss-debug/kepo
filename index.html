@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Mama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-soft: #ffcad4;
+            --pink-dark: #ff8fa3;
+            --pink-deep: #ff4d6d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: linear-gradient(135deg, #050505 0%, #2d004d 50%, #7b2cbf 100%);
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+            transition: background 2s ease;
+        }
+
+        /* --- BRANKAS --- */
+        #vault-screen {
+            position: fixed; inset: 0; 
+            background: radial-gradient(circle at center, rgba(255, 202, 212, 0.1) 0%, rgba(5, 5, 5, 0.95) 100%);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .love-box { 
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(25px); padding: 40px 30px; 
+            border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.2); text-align: center; 
+            width: 340px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .display { font-size: 2rem; margin-bottom: 25px; background: rgba(0, 0, 0, 0.5); padding: 15px; border-radius: 30px; color: var(--pink-soft); letter-spacing: 8px; font-weight: bold; border: 1px solid var(--pink-dark); }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .btn { width: 65px; height: 65px; border-radius: 20px; border: none; background: rgba(255, 255, 255, 0.1); color: white; font-size: 1.3rem; transition: 0.3s; cursor: pointer; }
+        .btn:active { transform: scale(0.9); background: var(--pink-dark); }
+        .btn-ok { background: var(--pink-deep) !important; }
+
+        /* --- TAMAN --- */
+        #garden-container { position: fixed; inset: 0; display: none; z-index: 1; pointer-events: none; }
+        .blade { position: absolute; bottom: -5px; width: 7px; background: linear-gradient(to top, #0a110a, #1a2e1a, #386641); clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%); transform-origin: bottom center; animation: wind 4s ease-in-out infinite; }
+        .flower { position: absolute; bottom: 5px; display: flex; flex-direction: column-reverse; align-items: center; transform-origin: bottom center; opacity: 0; animation: bloomPop 1.2s forwards; z-index: 10; }
+        .flower-sway-wrapper { display: flex; flex-direction: column-reverse; align-items: center; transform-origin: bottom center; animation: flowerSway 6s ease-in-out 1.2s infinite; }
+        @keyframes flowerSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+        .stem { width: 5px; background: linear-gradient(to top, #0a110a, #2d4d2d); border-radius: 10px; }
+        .flower-head { position: relative; width: 50px; height: 50px; margin-bottom: -5px; animation: headNod 4s ease-in-out infinite; }
+        @keyframes headNod { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-8deg); } }
+        .petal { position: absolute; width: 30px; height: 30px; border-radius: 50% 50% 0 50%; background: var(--p-color); transform-origin: bottom right; opacity: 0.95; }
+        .center-dot { position: absolute; width: 14px; height: 14px; background: #ffca3a; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5; }
+
+        /* --- KARTU UCAPAN (MINIMALIST BLACK) --- */
+        #main-content { display: none; z-index: 100; text-align: center; }
+        
+        .floating-card { 
+            background: rgba(0, 0, 0, 0.7); 
+            backdrop-filter: blur(20px); 
+            padding: 50px 40px; border-radius: 40px; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            box-shadow: 0 0 50px rgba(0, 0, 0, 1); 
+            max-width: 380px; color: white; 
+            animation: cardIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s forwards, glowPulse 4s infinite;
+            opacity: 0;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { border-color: rgba(255, 255, 255, 0.1); }
+            50% { border-color: var(--pink-dark); box-shadow: 0 0 60px rgba(255, 143, 163, 0.2); }
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.2rem; color: var(--pink-soft); margin-bottom: 10px; }
+        .heart { font-size: 4rem; color: var(--pink-deep); animation: beat 0.8s infinite; margin: 25px 0; filter: drop-shadow(0 0 15px var(--pink-deep)); }
+
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+        @keyframes cardIn { from { opacity: 0; transform: scale(0.9) translateY(50px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        @keyframes bloomPop { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes wind { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(4deg); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop><source src="https://assets.mixkit.co/music/preview/mixkit-lullaby-music-box-598.mp3" type="audio/mpeg"></audio>
+
+    <div id="vault-screen">
+        <div class="love-box">
+            <h2 style="font-family: 'Dancing Script'; color: var(--pink-soft); font-size: 2.2rem; margin-bottom: 20px;">Kodenya Mama</h2>
+            <div id="out" class="display">______</div>
+            <div class="grid" id="keys"></div>
+            <p style="font-size: 11px; margin-top: 20px; color: var(--pink-soft); opacity: 0.6;">Hint: hari ini</p>
+        </div>
+    </div>
+
+    <div id="garden-container"></div>
+
+    <div id="main-content">
+        <div class="floating-card">
+            <h1>Happy Birthday Mama!</h1>
+            <div class="heart">❤️</div>
+            <p style="font-weight: bold; color: var(--pink-soft); font-size: 1.6rem; letter-spacing: 2px; font-family: 'Dancing Script';">We Love You</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        let pin = "";
+        const correctPin = "030280";
+        const music = document.getElementById('bg-music');
+
+        ['1','2','3','4','5','6','7','8','9','C','0','OK'].forEach(k => {
+            let b = document.createElement('button');
+            b.className = k === 'OK' ? 'btn btn-ok' : 'btn'; b.innerText = k;
+            b.onclick = () => {
+                if(k === 'C') pin = "";
+                else if(k === 'OK') {
+                    if(pin === correctPin) unlock();
+                    else { pin = ""; alert("PIN Salah, Ma! ❤️"); }
+                }
+                else if(pin.length < 6) pin += k;
+                document.getElementById('out').innerText = pin.padEnd(6, "_");
+            };
+            document.getElementById('keys').appendChild(b);
+        });
+
+        function createGarden() {
+            const garden = document.getElementById('garden-container');
+            for(let i=0; i<150; i++) {
+                const blade = document.createElement('div');
+                blade.className = 'blade';
+                blade.style.left = (Math.random() * 100) + '%';
+                blade.style.height = (40 + Math.random() * 80) + 'px';
+                blade.style.animationDelay = (Math.random() * 4) + 's';
+                garden.appendChild(blade);
+            }
+            const colors = ['#ff4d6d', '#ffb703', '#9b5de5', '#fb5607', '#ff758c', '#4cc9f0', '#00f5d4'];
+            for(let i=0; i<45; i++) {
+                let sidePos = (i < 22) ? (Math.random() * 40) : (60 + Math.random() * 40);
+                let randomColor = colors[Math.floor(Math.random() * colors.length)];
+                let randomHeight = 100 + Math.random() * 230;
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.style.left = sidePos + '%';
+                flower.innerHTML = `<div class="flower-sway-wrapper" style="animation-delay: ${1.2 + Math.random()*2}s">
+                    <div class="stem" style="height: ${randomHeight}px"></div>
+                    <div class="flower-head" style="animation-delay: ${Math.random()*5}s">
+                        <div class="center-dot"></div>
+                        ${Array(5).fill(0).map((_,j) => `<div class="petal" style="--p-color:${randomColor};transform:rotate(${j*72}deg)"></div>`).join('')}
+                    </div>
+                </div>`;
+                garden.appendChild(flower);
+            }
+        }
+
+        function celebration() {
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 40 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+        }
+
+        function unlock() {
+            const vault = document.getElementById('vault-screen');
+            vault.style.opacity = "0";
+            vault.style.transform = "scale(0.8)";
+            
+            setTimeout(() => {
+                vault.style.display = "none";
+                document.body.style.background = "#000000"; 
+                document.getElementById('garden-container').style.display = "block";
+                document.getElementById('main-content').style.display = "block";
+                createGarden();
+                music.play();
+                celebration();
+            }, 800);
+        }
+    </script>
+</body>
+</html>
